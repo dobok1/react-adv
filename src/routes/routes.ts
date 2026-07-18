@@ -1,4 +1,5 @@
 import { lazy, JSX, LazyExoticComponent } from 'react';
+import { NoLazy } from '../01-lazyload/pages/NoLazy';
 
 type JSXComponent = () => JSX.Element;
 
@@ -9,27 +10,19 @@ interface Route {
   to: string;
 }
 
-const LazyPage1 = lazy(()=> import(/* webpackChunkName: "LazyPage1" */ '../01-lazyload/pages/LazyPage1'));
-const LazyPage2 = lazy(()=> import(/* webpackChunkName: "LazyPage2" */ '../01-lazyload/pages/LazyPage2'));
-const LazyPage3 = lazy(()=> import(/* webpackChunkName: "LazyPage3" */ '../01-lazyload/pages/LazyPage3'));
+const LazyLayout = lazy(()=> import(/* webpackChunkName: "LazyLayout" */ '../01-lazyload/layout/LazyLayout'));
 
 export const routes:Route[] = [
   {
-    to: '/lazy1',
-    path: 'lazy1',
-    Component: LazyPage1,
-    name: 'Lazy1'
+    path: '/lazyload/*',
+    to: '/lazyload/',
+    Component: LazyLayout,
+    name: 'LazyLayout - Dash'
   },
   {
-    to: '/lazy2',
-    path: 'lazy2',
-    Component: LazyPage2,
-    name: 'Lazy2'
-  },
-  {
-    to: '/lazy3',
-    path: 'lazy3',
-    Component: LazyPage3,
-    name: 'Lazy3'
+    to: '/noLazy',
+    path: 'noLazy',
+    Component: NoLazy,
+    name: 'NoLazy'
   },
 ]
