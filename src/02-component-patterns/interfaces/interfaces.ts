@@ -1,26 +1,24 @@
-import { JSX, ReactElement } from "react";
-
-export interface ProductCardProps {
-  product: Product;
-  children?: ReactElement | ReactElement[];
-}
+import { JSX } from "react";
+import { Props as ProductCardProps } from "../components/ProductCard";
+import { TitleProps } from "../components/ProductTitle";
+import { ImageProps } from "../components/ProductImage";
+import { BtnProps } from "../components/ProductButtons";
 
 export interface Product {
   id: string;
-  title: string;
   image?: string;
+  title: string;
 }
 
 export interface ProductContextProps {
   counter: number;
-  increaseBy: (value: number) => void;
   product: Product
+  increaseBy: (value: number) => void;
 }
-
 
 export interface ProductCardHOCProps {
   ({ product, children }: ProductCardProps): JSX.Element,
-  Title: ({ title }: { title?: string | undefined; }) => JSX.Element,
-  Image: ({ img }: { img?: string | undefined; }) => JSX.Element,
-  Buttons: () => JSX.Element
+  Title: ( Props: TitleProps ) => JSX.Element,
+  Image: ( Props: ImageProps ) => JSX.Element,
+  Buttons: ( Props: BtnProps ) => JSX.Element
 }
