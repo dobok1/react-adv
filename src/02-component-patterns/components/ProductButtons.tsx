@@ -19,8 +19,8 @@ export const ProductButtons = ({ className, style }:BtnProps) => {
         > - </button>
         <div className={styles.countLabel}> {counter} </div>
         <button 
-            className={ styles.buttonAdd }
-            onClick={()=>increaseBy(1)}
+          className={ styles.buttonAdd }
+          onClick={()=>increaseBy(1)}
         > + </button>
     </div>
   )

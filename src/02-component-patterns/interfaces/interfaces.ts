@@ -12,13 +12,23 @@ export interface Product {
 
 export interface ProductContextProps {
   counter: number;
-  product: Product
+  product: Product;
   increaseBy: (value: number) => void;
 }
 
 export interface ProductCardHOCProps {
-  ({ product, children }: ProductCardProps): JSX.Element,
-  Title: ( Props: TitleProps ) => JSX.Element,
-  Image: ( Props: ImageProps ) => JSX.Element,
-  Buttons: ( Props: BtnProps ) => JSX.Element
+  ({ product, children }: ProductCardProps): JSX.Element;
+  Title: (Props: TitleProps) => JSX.Element;
+  Image: (Props: ImageProps) => JSX.Element;
+  Buttons: (Props: BtnProps) => JSX.Element;
+}
+
+export interface onChangerArgs {
+  product: Product;
+  count: number;
+}
+
+
+export interface ProductInCart extends Product {
+  count: number;
 }
