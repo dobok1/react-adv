@@ -4,7 +4,9 @@ import {
     FormikComponents, 
     FormikYupPage, 
     FormikBasicPage, 
-    RegisterPage 
+    RegisterPage,
+    RegisterFormikPage,
+    DynamicForm
     } from '../03-forms/pages'
 import '../03-forms/styles/styles.css';
 import logo from '../logo.svg'
@@ -32,6 +34,12 @@ export const Navigation = () => {
             <li>
               <NavLink to="/formik-abstractation" className={({ isActive }) => isActive ? 'nav-active' : ''}>Formik Abstractation</NavLink>
             </li>
+            <li>
+              <NavLink to="/formik-register" className={({ isActive }) => isActive ? 'nav-active' : ''}>Formik Register</NavLink>
+            </li>
+            <li>
+              <NavLink to="/dynamic-form" className={({ isActive }) => isActive ? 'nav-active' : ''}>Dynamic Form</NavLink>
+            </li>
           </ul>
         </nav>
 
@@ -41,6 +49,8 @@ export const Navigation = () => {
           <Route path="/formik-yup" element={<FormikYupPage />} />
           <Route path="/formik-components" element={<FormikComponents />} />
           <Route path="/formik-abstractation" element={<FormikAbstractation />} />
+          <Route path="/formik-register" element={<RegisterFormikPage />} />
+          <Route path="/dynamic-form" element={<DynamicForm />} />
         </Routes>
       </div>
     </Router>
